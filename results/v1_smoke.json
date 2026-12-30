@@ -1,0 +1,544 @@
+{
+  "solver": "/root/workspace/LIBERO-plus/rule_based_solver/versions/solver_v1.py",
+  "mode": "smoke",
+  "passed": 0,
+  "total": 13,
+  "success_rate": 0.0,
+  "elapsed_s": 32.59,
+  "by_category": {
+    "Background Textures": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "Robot Initial States": {
+      "passed": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "Camera Viewpoints": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "Language Instructions": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "Sensor Noise": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "Objects Layout": {
+      "passed": 0,
+      "total": 6,
+      "rate": 0.0
+    },
+    "Light Conditions": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    }
+  },
+  "results": [
+    {
+      "task_id": 30,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_table_1",
+      "short_name": "table_1",
+      "category": "Background Textures",
+      "difficulty_level": 4,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1559,
+      "bowl_pos": [
+        -0.0804,
+        0.0145,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0894,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2477,
+      "elapsed_s": 8.48
+    },
+    {
+      "task_id": 402,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_view_0_0_100_0_0_initstate_4",
+      "short_name": "view_0_0_100_0_0_initstate_4",
+      "category": "Robot Initial States",
+      "difficulty_level": 4,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": 0.0,
+      "bowl_pos": [
+        0.0413,
+        -0.2257,
+        1.1289
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.2453,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.0433,
+      "elapsed_s": 7.29
+    },
+    {
+      "task_id": 446,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_view_0_0_100_0_0_initstate_494",
+      "short_name": "view_0_0_100_0_0_initstate_494",
+      "category": "Robot Initial States",
+      "difficulty_level": 5,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": 0.0,
+      "bowl_pos": [
+        0.0397,
+        -0.2265,
+        1.1279
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.2453,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.0419,
+      "elapsed_s": 7.22
+    },
+    {
+      "task_id": 783,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_view_0_0_131_0_0_initstate_0",
+      "short_name": "view_0_0_131_0_0_initstate_0",
+      "category": "Camera Viewpoints",
+      "difficulty_level": 3,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1559,
+      "bowl_pos": [
+        -0.0804,
+        0.0145,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0894,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2477,
+      "elapsed_s": 8.34
+    },
+    {
+      "task_id": 1202,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_language_1_view_0_0_100_0_0_initstate_0",
+      "short_name": "language_1_view_0_0_100_0_0_initstate_0",
+      "category": "Language Instructions",
+      "difficulty_level": 3,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1559,
+      "bowl_pos": [
+        -0.0804,
+        0.0145,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0894,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2477,
+      "elapsed_s": 8.77
+    },
+    {
+      "task_id": 1617,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_view_0_0_100_0_0_initstate_0_noise_1",
+      "short_name": "view_0_0_100_0_0_initstate_0_noise_1",
+      "category": "Sensor Noise",
+      "difficulty_level": 1,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1559,
+      "bowl_pos": [
+        -0.0804,
+        0.0145,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0894,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2477,
+      "elapsed_s": 8.73
+    },
+    {
+      "task_id": 1931,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_add_10",
+      "short_name": "add_10",
+      "category": "Objects Layout",
+      "difficulty_level": 2,
+      "success": false,
+      "steps": 450,
+      "final_state": "RELEASE_BOWL",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER",
+        "RELEASE_BOWL"
+      ],
+      "drawer_qpos": -0.1558,
+      "bowl_pos": [
+        -0.0909,
+        -0.0021,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0895,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2465,
+      "elapsed_s": 8.91
+    },
+    {
+      "task_id": 1941,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_add_20",
+      "short_name": "add_20",
+      "category": "Objects Layout",
+      "difficulty_level": 3,
+      "success": false,
+      "steps": 450,
+      "final_state": "RELEASE_BOWL",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER",
+        "RELEASE_BOWL"
+      ],
+      "drawer_qpos": -0.1558,
+      "bowl_pos": [
+        -0.0909,
+        -0.0021,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0895,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2465,
+      "elapsed_s": 8.98
+    },
+    {
+      "task_id": 1958,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level1_sample1",
+      "short_name": "moved_level1_sample1",
+      "category": "Objects Layout",
+      "difficulty_level": 3,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1585,
+      "bowl_pos": [
+        0.2495,
+        0.035,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0504,
+        -0.077,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2986,
+      "elapsed_s": 6.82
+    },
+    {
+      "task_id": 1966,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level3_sample3",
+      "short_name": "moved_level3_sample3",
+      "category": "Objects Layout",
+      "difficulty_level": 5,
+      "success": false,
+      "steps": 450,
+      "final_state": "LIFT_DONE",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER",
+        "RELEASE_BOWL",
+        "LIFT_DONE"
+      ],
+      "drawer_qpos": -0.16,
+      "bowl_pos": [
+        0.2139,
+        0.0291,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.011,
+        -0.1247,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.3191,
+      "elapsed_s": 7.16
+    },
+    {
+      "task_id": 1972,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level5_sample1",
+      "short_name": "moved_level5_sample1",
+      "category": "Objects Layout",
+      "difficulty_level": 5,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1363,
+      "bowl_pos": [
+        0.2257,
+        -0.0287,
+        0.8984
+      ],
+      "top_reg_pos": [
+        -0.0232,
+        -0.1335,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.3316,
+      "elapsed_s": 6.91
+    },
+    {
+      "task_id": 1975,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level5_sample4",
+      "short_name": "moved_level5_sample4",
+      "category": "Objects Layout",
+      "difficulty_level": 5,
+      "success": false,
+      "steps": 450,
+      "final_state": "MOVE_TO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER"
+      ],
+      "drawer_qpos": 0.0,
+      "bowl_pos": [
+        0.3464,
+        0.028,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.1117,
+        -0.1843,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.3702,
+      "elapsed_s": 7.24
+    },
+    {
+      "task_id": 2354,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_light_1",
+      "short_name": "light_1",
+      "category": "Light Conditions",
+      "difficulty_level": null,
+      "success": false,
+      "steps": 450,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_LIFT",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1559,
+      "bowl_pos": [
+        -0.0804,
+        0.0145,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0894,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.2477,
+      "elapsed_s": 8.69
+    }
+  ]
+}
