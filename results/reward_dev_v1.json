@@ -1,0 +1,175 @@
+{
+  "solver": "versions/reward_v1.py",
+  "mode": "smoke",
+  "passed": 2,
+  "total": 3,
+  "success_rate": 0.666667,
+  "elapsed_s": 87.15,
+  "by_category": {
+    "Background Textures": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "Objects Layout": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5
+    }
+  },
+  "results": [
+    {
+      "task_id": 30,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_table_1",
+      "short_name": "table_1",
+      "category": "Background Textures",
+      "difficulty_level": 4,
+      "success": true,
+      "steps": 379,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_CABINET",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1599,
+      "bowl_pos": [
+        0.0607,
+        -0.0644,
+        1.1144
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0854,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.04,
+      "elapsed_s": 73.27
+    },
+    {
+      "task_id": 1931,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_add_10",
+      "short_name": "add_10",
+      "category": "Objects Layout",
+      "difficulty_level": 2,
+      "success": true,
+      "steps": 373,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_CABINET",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.1599,
+      "bowl_pos": [
+        0.0492,
+        -0.0581,
+        1.1153
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0854,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.039,
+      "elapsed_s": 75.07
+    },
+    {
+      "task_id": 1961,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level2_sample1",
+      "short_name": "moved_level2_sample1",
+      "category": "Objects Layout",
+      "difficulty_level": 2,
+      "success": false,
+      "steps": 500,
+      "final_state": "PRE_BOWL",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_BOWL_2",
+        "SCAN_CABINET",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL"
+      ],
+      "drawer_qpos": -0.1599,
+      "bowl_pos": [
+        0.3447,
+        -0.0611,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0323,
+        -0.0768,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.3672,
+      "elapsed_s": 85.91
+    }
+  ]
+}

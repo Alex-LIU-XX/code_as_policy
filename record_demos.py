@@ -8,7 +8,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 SOLVER_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SOLVER_ROOT)
-os.environ["LIBERO_CONFIG_PATH"] = os.path.join(SOLVER_ROOT, "libero_config")
+os.environ["LIBERO_CONFIG_PATH"] = os.path.join(SOLVER_ROOT, "configs", "libero_config")
 os.environ["MUJOCO_GL"] = "egl"
 
 from eval_runner import evaluate_single_task, get_target_tasks

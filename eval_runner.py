@@ -26,7 +26,7 @@ import numpy as np
 
 # Ensure local LIBERO config is used before importing libero
 SOLVER_ROOT = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault("LIBERO_CONFIG_PATH", os.path.join(SOLVER_ROOT, "libero_config"))
+os.environ.setdefault("LIBERO_CONFIG_PATH", os.path.join(SOLVER_ROOT, "configs", "libero_config"))
 os.environ.setdefault("MUJOCO_GL", "egl")
 
 TASK_PREFIX = "open_the_top_drawer_and_put_the_bowl_inside"
@@ -78,10 +78,13 @@ def evaluate_single_task(args):
         record_video_path,
         skip_set_init_for_robot_init,
         no_privileged,
+        *options,
     ) = args
+    trace_scores = bool(options and options[0])
+    score_trace = []
 
-    os.environ["LIBERO_CONFIG_PATH"] = os.path.join(SOLVER_ROOT, "libero_config")
-    os.environ["MUJOCO_GL"] = "egl"
+    os.environ["LIBERO_CONFIG_PATH"] = os.path.join(SOLVER_ROOT, "configs", "libero_config")
+    os.environ.setdefault("MUJOCO_GL", "egl")
 
     from libero.libero.envs import OffScreenRenderEnv
 
@@ -89,6 +92,8 @@ def evaluate_single_task(args):
 
     solver_cls = load_solver_class(solver_path)
     solver = solver_cls()
+    if trace_scores and not hasattr(solver, "score_action"):
+        raise ValueError("--trace_scores requires a solver with per-step scoring support")
 
     t0 = time.time()
     env = OffScreenRenderEnv(
@@ -133,7 +138,24 @@ def evaluate_single_task(args):
             action = solver.get_action(safe_obs)
         else:
             action = solver.get_action(env, obs)
+        if trace_scores:
+            pose_before = np.array(obs["robot0_eef_pos"])
+            quat_before = np.array(obs["robot0_eef_quat"])
         obs, reward, done, info = env.step(action)
+        if trace_scores:
+            from scipy.spatial.transform import Rotation
+            # Post-step observations go only to this independent audit.
+            actual_delta = (Rotation.from_quat(obs["robot0_eef_quat"])
+                            * Rotation.from_quat(quat_before).inv())
+            scorer = solver.score_action
+            measured_pos = np.asarray(obs["robot0_eef_pos"]) - pose_before
+            pos_gain = np.linalg.norm(scorer.position_error) - np.linalg.norm(
+                scorer.position_error - measured_pos)
+            rot_gain = scorer.rotation_error.magnitude() - (
+                scorer.rotation_error * actual_delta.inv()).magnitude()
+            score_trace.append({"step": step + 1, "action": action.tolist(),
+                                "score": solver.last_score,
+                                "observed_progress_mm": float(1000 * (pos_gain + 0.05 * rot_gain))})
         steps_taken = step + 1
         capture(obs)
         if env.check_success():
@@ -173,6 +195,7 @@ def evaluate_single_task(args):
         "top_reg_pos": [round(float(x), 4) for x in top_reg_pos],
         "bowl_to_reg_dist": round(float(bowl_to_reg), 4),
         "elapsed_s": round(elapsed, 2),
+        **({"score_trace": score_trace} if trace_scores else {}),
     }
 
 
@@ -191,14 +214,24 @@ def main():
     parser.add_argument("--video_dir", default=None)
     parser.add_argument("--skip_set_init_for_robot_init", action="store_true")
     parser.add_argument("--no_privileged", action="store_true", help="Pass ONLY sanitized visual+proprio obs (no env/sim)")
+    parser.add_argument("--task_ids", type=int, nargs="+", help="Evaluate these task IDs in place of the mode selection")
+    parser.add_argument("--trace_scores", action="store_true",
+                        help="Record pre-action scores and realized waypoint progress for scored solvers")
     args = parser.parse_args()
+    if args.trace_scores and (not args.no_privileged or not args.out_json):
+        parser.error("--trace_scores requires --no_privileged and --out_json")
 
     suite, all_tasks = get_target_tasks()
     by_cat = defaultdict(list)
     for t in all_tasks:
         by_cat[t["category"]].append(t)
 
-    if args.mode == "smoke":
+    if args.task_ids:
+        requested = set(args.task_ids)
+        selected = [t for t in all_tasks if t["task_id"] in requested]
+        if len(selected) != len(requested):
+            parser.error("task_ids includes a task outside this benchmark task family")
+    elif args.mode == "smoke":
         # 1 from each non-layout cat + 6 layout (add + moved_level1..5) + 2 robot init
         selected = []
         for cat in sorted(by_cat.keys()):
@@ -232,7 +265,8 @@ def main():
     else:  # full
         selected = all_tasks
 
-    print(f"Evaluating {args.solver} on {len(selected)} tasks (mode={args.mode}, workers={args.workers})...")
+    mode = "task_ids" if args.task_ids else args.mode
+    print(f"Evaluating {args.solver} on {len(selected)} tasks (mode={mode}, workers={args.workers})...")
     t_start = time.time()
 
     job_args = []
@@ -252,6 +286,7 @@ def main():
             vpath,
             args.skip_set_init_for_robot_init,
             args.no_privileged,
+            args.trace_scores,
         ))
 
     results = []
@@ -309,10 +344,10 @@ def main():
             )
 
     if args.out_json:
-        os.makedirs(os.path.dirname(args.out_json), exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(args.out_json)), exist_ok=True)
         payload = {
             "solver": args.solver,
-            "mode": args.mode,
+            "mode": mode,
             "passed": passed,
             "total": total,
             "success_rate": round(passed / max(total, 1), 6),

@@ -25,7 +25,7 @@ Both a **Privileged Oracle Rule-Based Solver (Phase A)** and a **Strictly Non-Pr
 
 ## How the Non-Privileged Solver Works (Summary)
 
-For a full mathematical & code-level deep dive, read **[non_privileged_rule_based_solver_report.md](non_privileged_rule_based_solver_report.md)**.
+For a full mathematical & code-level deep dive, read **[non_privileged_rule_based_solver_report.md](docs/non_privileged_rule_based_solver_report.md)**.
 
 1. **Active Eye-in-Hand Perception**: Only uses `robot0_eye_in_hand_image` (completely ignoring `agentview_image`), making the policy inherently 100% invariant to `Camera Viewpoints` (48/48) and `Sensor Noise` (41/41).
 2. **Monocular 3D Reconstruction via Fixed Hardware Kinematics**: Back-projects eye-in-hand pixels onto known physical task planes (`z = 0.905m` table, `0.925m` bowl rim, `1.089m` drawer handle, `1.128m` cabinet top) using Panda's fixed camera extrinsics and `fovy = 75°` pinhole geometry — no depth sensor or privileged poses needed.
@@ -42,14 +42,16 @@ For a full mathematical & code-level deep dive, read **[non_privileged_rule_base
 
 ## Repository Structure
 
+Start with the [代码库导览](docs/codebase-overview.md) for a repository tour. The [hl-experiment](../agent-skills/hl-experiment/SKILL.md) skill includes the experiment template. Its original archive is in `archives/`.
+
 ```text
 code_as_policy/
 ├── README.md                                  # Overview & reproduction guide
-├── non_privileged_rule_based_solver_report.md # Detailed technical report (Chinese)
-├── iterations_log.md                          # Complete 19-version changelog (Phase A v1-v11 & Phase B nopriv_v1-v8)
+├── docs/non_privileged_rule_based_solver_report.md # Detailed technical report (Chinese)
+├── docs/iterations_log.md                          # Complete 19-version changelog (Phase A v1-v11 & Phase B nopriv_v1-v8)
 ├── eval_runner.py                             # Standardized LIBERO-plus evaluator (with --no_privileged)
 ├── record_demos.py                            # 256x256 side-by-side MP4 video recorder
-├── libero_config/config.yaml                  # Non-invasive LIBERO-plus path config
+├── configs/libero_config/config.yaml                  # Non-invasive LIBERO-plus path config
 ├── versions/                                  # All 19 immutable versioned solvers
 │   ├── solver_v1.py .. solver_v11.py          # Phase A (Privileged; champion: solver_v9.py)
 │   └── nopriv_v1.py .. nopriv_v8.py           # Phase B (Non-Privileged; champion: nopriv_v8.py)
@@ -80,7 +82,7 @@ code_as_policy/
 
 ## Reproduction
 
-Requires a working [LIBERO-plus](https://github.com/sylvestf/LIBERO-plus) Python environment (`robosuite`, `mujoco`, `opencv-python`, `scipy`, `imageio`). Update `libero_config/config.yaml` to point to your local LIBERO-plus paths if needed.
+Requires a working [LIBERO-plus](https://github.com/sylvestf/LIBERO-plus) Python environment (`robosuite`, `mujoco`, `opencv-python`, `scipy`, `imageio`). Update `configs/libero_config/config.yaml` to point to your local LIBERO-plus paths if needed.
 
 ```bash
 # Phase B — Strictly Non-Privileged Pure-Observation Evaluation (Full 324 Tasks)
@@ -98,3 +100,30 @@ python eval_runner.py \
 # Record 256x256 Dual-View Demo Videos
 python record_demos.py
 ```
+
+## Score a candidate action before execution
+
+The scored solvers in `versions/reward_v*.py` reuse the observation-only drawer-and-bowl policy. Call the policy once per control tick, then reuse its current waypoint to score any seven-component OSC_POSE command for that tick.
+
+```python
+from versions.nopriv_v8_scored import ScoredSolver
+
+solver = ScoredSolver()
+solver.reset()                       # once per episode
+action = solver.get_action(safe_obs)  # current observation from eval_runner
+score = solver.score_action(action)
+# solver.score_action(other_action) uses the same observation and waypoint.
+```
+
+Scores rank predicted local progress. The next observation is used only for optional auditing. Run a scored rollout from the repository root:
+
+```bash
+MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa LP_NUM_THREADS=1 \
+  ../LIBERO-plus/.venv/bin/python eval_runner.py --solver versions/nopriv_v8_scored.py \
+  --no_privileged --task_ids 30 --img_size 128 --max_steps 500 --workers 1 \
+  --trace_scores --out_json results/scored_rollout.json
+```
+
+Each trace row stores the selected action, its pre-execution score and measured one-step waypoint progress. For the selection criteria, paired results and limitations, see the [iteration log](docs/iterations_log.md).
+
+The default scored policy keeps v8's actions. The accelerated R3 candidate reduced mean steps from 409.7 to 375.6 across seven paired successes, then lost one baseline success in eight additional layout trials. The [per-action audit](results/reward_check_v3.json) and [same-state branch comparison](results/reward_branch_audit.json) show how predicted scores compare with measured progress.

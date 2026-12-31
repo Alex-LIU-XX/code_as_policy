@@ -1,0 +1,175 @@
+{
+  "solver": "versions/nopriv_v8.py",
+  "mode": "smoke",
+  "passed": 2,
+  "total": 3,
+  "success_rate": 0.666667,
+  "elapsed_s": 96.48,
+  "by_category": {
+    "Background Textures": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "Objects Layout": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5
+    }
+  },
+  "results": [
+    {
+      "task_id": 30,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_table_1",
+      "short_name": "table_1",
+      "category": "Background Textures",
+      "difficulty_level": 4,
+      "success": true,
+      "steps": 408,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_CABINET",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.16,
+      "bowl_pos": [
+        0.0665,
+        -0.0659,
+        1.1205
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0853,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.0467,
+      "elapsed_s": 85.14
+    },
+    {
+      "task_id": 1931,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_add_10",
+      "short_name": "add_10",
+      "category": "Objects Layout",
+      "difficulty_level": 2,
+      "success": true,
+      "steps": 400,
+      "final_state": "LOWER_INTO_DRAWER",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_CABINET",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_DRAWER",
+        "LOWER_INTO_DRAWER"
+      ],
+      "drawer_qpos": -0.16,
+      "bowl_pos": [
+        0.0566,
+        -0.0576,
+        1.1172
+      ],
+      "top_reg_pos": [
+        0.0363,
+        -0.0853,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.0434,
+      "elapsed_s": 86.4
+    },
+    {
+      "task_id": 1961,
+      "name": "open_the_top_drawer_and_put_the_bowl_inside_moved_level2_sample1",
+      "short_name": "moved_level2_sample1",
+      "category": "Objects Layout",
+      "difficulty_level": 2,
+      "success": false,
+      "steps": 500,
+      "final_state": "PRE_BOWL",
+      "state_history": [
+        "INIT_CHECK",
+        "SCAN_BOWL_1",
+        "SCAN_BOWL_2",
+        "SCAN_CABINET",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "PRE_BOWL",
+        "DESCEND_BOWL",
+        "GRASP_BOWL",
+        "LIFT_BOWL",
+        "MOVE_TO_STAGE",
+        "LOWER_TO_STAGE",
+        "RELEASE_STAGE",
+        "LIFT_FROM_STAGE",
+        "PRE_HANDLE",
+        "APPROACH_HANDLE",
+        "GRASP_HANDLE",
+        "PULL_DRAWER",
+        "RELEASE_HANDLE",
+        "RETRACT_HANDLE",
+        "REFINE_BOWL",
+        "PRE_BOWL"
+      ],
+      "drawer_qpos": -0.16,
+      "bowl_pos": [
+        0.2618,
+        0.0906,
+        0.8984
+      ],
+      "top_reg_pos": [
+        0.0323,
+        -0.0768,
+        1.0906
+      ],
+      "bowl_to_reg_dist": 0.343,
+      "elapsed_s": 95.07
+    }
+  ]
+}
